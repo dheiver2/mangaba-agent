@@ -1,0 +1,11 @@
+Mangaba Agent
+Copyright (c) 2026 Dheiver Santos
+
+Este produto é derivado do Hermes Agent
+(https://github.com/NousResearch/hermes-agent),
+Copyright (c) 2025 Nous Research, licenciado sob a licença MIT.
+
+As porções herdadas permanecem sob a licença MIT da Nous Research.
+As modificações e adições feitas a partir de maio de 2026 (marca Mangaba,
+tradução para PT-BR, skills e integrações brasileiras, interface web e demais
+alterações registradas no histórico do git) são de Dheiver Santos, também sob MIT.
