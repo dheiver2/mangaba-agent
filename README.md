@@ -621,6 +621,10 @@ mangaba update
 
 ---
 
+## Propriedade intelectual
+
+Este projeto é propriedade intelectual da **Mangaba AI** ([mangaba.ia.br](https://mangaba.ia.br)). A Mangaba AI está em constituição: até a abertura do CNPJ, a titularidade está registrada em nome do fundador, Dheiver Santos, e será cedida integralmente à empresa. O código herdado do Hermes Agent continua sob a licença MIT da Nous Research.
+
 ## Licença
 
 MIT License — veja [LICENSE](LICENSE) para detalhes.
