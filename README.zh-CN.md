@@ -8,7 +8,7 @@
   <a href="https://dheiver2.github.io/mangaba-agent/docs/"><img src="https://img.shields.io/badge/Docs-mangaba--agent.dheiver2.com-FFD700?style=for-the-badge" alt="Documentation"></a>
   <a href="https://discord.gg/dheiver2"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
   <a href="https://github.com/dheiver2/mangaba-agent/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
-  <a href="https://dheiver2.com"><img src="https://img.shields.io/badge/Built%20by-Nous%20Research-blueviolet?style=for-the-badge" alt="Built by Dheiver Santos"></a>
+  <a href="https://mangaba.ia.br"><img src="https://img.shields.io/badge/Built%20by-Mangaba%20AI-F97518?style=for-the-badge" alt="Built by Mangaba AI"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/Lang-English-lightgrey?style=for-the-badge" alt="English"></a>
 </p>
 
