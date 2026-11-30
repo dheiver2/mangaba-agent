@@ -625,6 +625,8 @@ mangaba update
 
 MIT License — veja [LICENSE](LICENSE) para detalhes.
 
+O Mangaba Agent é derivado do [Hermes Agent](https://github.com/NousResearch/hermes-agent), da Nous Research, distribuído sob a licença MIT. O aviso de copyright original é mantido no [LICENSE](LICENSE) e os detalhes estão em [NOTICE](NOTICE).
+
 ---
 
 <p align="center">
