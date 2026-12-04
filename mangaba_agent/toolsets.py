@@ -37,6 +37,8 @@ _MANGABA_CORE_TOOLS = [
     "read_file", "write_file", "patch", "search_files",
     # Vision + image generation
     "vision_analyze", "image_generate",
+    # Document conversion (Docling; gated on DOCLING_SERVE_URL or the docling package)
+    "document_convert",
     # Skills
     "skills_list", "skill_view", "skill_manage",
     # Browser automation
@@ -100,6 +102,12 @@ TOOLSETS = {
         "includes": []
     },
     
+    "documents": {
+        "description": "Document conversion (PDF, Office, HTML, images) to Markdown via Docling",
+        "tools": ["document_convert"],
+        "includes": []
+    },
+
     "vision": {
         "description": "Image analysis and vision tools",
         "tools": ["vision_analyze"],

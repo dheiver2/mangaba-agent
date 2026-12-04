@@ -7866,10 +7866,22 @@ class GatewayRunner:
                         f"The file is also saved at: {agent_path}]"
                     )
                 else:
+                    try:
+                        from tools.document_tool import check_document_requirements
+                        _can_convert = check_document_requirements()
+                    except Exception:
+                        _can_convert = False
+                    _read_hint = (
+                        "To read it, call the document_convert tool with this path "
+                        "(it returns Markdown with tables and OCR). "
+                        "If the user gave no instruction, ask what they'd like you to do with it."
+                        if _can_convert
+                        else "Ask the user what they'd like you to do with it."
+                    )
                     context_note = (
                         f"[The user sent a document: '{display_name}'. "
                         f"The file is saved at: {agent_path}. "
-                        f"Ask the user what they'd like you to do with it.]"
+                        f"{_read_hint}]"
                     )
                 message_text = f"{context_note}\n\n{message_text}"
 
