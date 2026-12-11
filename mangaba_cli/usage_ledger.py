@@ -151,12 +151,6 @@ def tenant_used_today(tenant_id: str) -> int:
     return int(bt.get("input", 0)) + int(bt.get("output", 0))
 
 
-def tenant_over_limit(tenant_id: str, daily_token_limit: int) -> bool:
-    """True se o cliente estourou seu teto diário (limite > 0)."""
-    lim = int(daily_token_limit or 0)
-    return bool(lim and tenant_used_today(tenant_id) >= lim)
-
-
 def get_today() -> Dict[str, Any]:
     """Agregado do dia atual (com totais derivados)."""
     day = _today()
