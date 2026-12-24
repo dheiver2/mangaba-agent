@@ -472,7 +472,7 @@ class TestEntryPointsConfigureStdio:
 
     @pytest.mark.parametrize(
         "relpath",
-        ["cli.py", "mangaba_cli/main.py", "gateway/run.py"],
+        ["mangaba_agent/cli.py", "mangaba_cli/main.py", "gateway/run.py"],
     )
     def test_entry_point_calls_configure_stdio(self, relpath):
         root = Path(__file__).resolve().parents[2]
@@ -809,7 +809,7 @@ class TestWorktreeSymlinkFallback:
 
     def test_source_has_symlink_fallback(self):
         root = Path(__file__).resolve().parents[2]
-        source = (root / "cli.py").read_text(encoding="utf-8")
+        source = (root / "mangaba_agent" / "cli.py").read_text(encoding="utf-8")
         # Look for the try/except that handles OSError around os.symlink
         # with a shutil.copytree fallback.
         assert "os.symlink(str(src_resolved), str(dst))" in source

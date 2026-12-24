@@ -129,6 +129,10 @@ def _run_switch(raw_input: str, **extra):
     with patch(
         "mangaba_cli.model_switch.list_provider_models",
         side_effect=fake_list_provider_models,
+    ), patch(
+        # Valida contra o catálogo online, que muda com o tempo.
+        "mangaba_cli.models.validate_requested_model",
+        return_value={"accepted": True, "persist": True, "recognized": True, "message": None},
     ):
         return switch_model(raw_input=raw_input, **defaults)
 

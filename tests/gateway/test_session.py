@@ -505,7 +505,7 @@ class TestSessionStoreRewriteTranscript:
 
     @pytest.fixture()
     def store(self, tmp_path, monkeypatch):
-        import mangaba_agent.mangaba_state
+        import mangaba_agent.mangaba_state as mangaba_state
         monkeypatch.setattr(mangaba_state, "DEFAULT_DB_PATH", tmp_path / "state.db")
         config = GatewayConfig()
         s = SessionStore(sessions_dir=tmp_path, config=config)
@@ -549,7 +549,7 @@ class TestLoadTranscriptDBOnly:
     """After spec 002, load_transcript reads only from state.db."""
 
     def test_db_only_returns_empty_for_nonexistent(self, tmp_path, monkeypatch):
-        import mangaba_agent.mangaba_state
+        import mangaba_agent.mangaba_state as mangaba_state
         monkeypatch.setattr(mangaba_state, "DEFAULT_DB_PATH", tmp_path / "state.db")
         config = GatewayConfig()
         store = SessionStore(sessions_dir=tmp_path, config=config)
@@ -557,7 +557,7 @@ class TestLoadTranscriptDBOnly:
         assert result == []
 
     def test_db_only_returns_messages(self, tmp_path, monkeypatch):
-        import mangaba_agent.mangaba_state
+        import mangaba_agent.mangaba_state as mangaba_state
         monkeypatch.setattr(mangaba_state, "DEFAULT_DB_PATH", tmp_path / "state.db")
         config = GatewayConfig()
         store = SessionStore(sessions_dir=tmp_path, config=config)

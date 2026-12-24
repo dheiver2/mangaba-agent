@@ -39,7 +39,7 @@ def _fresh_import():
     runs again and the platform check re-evaluates.
     """
     sys.modules.pop("mangaba_bootstrap", None)
-    import mangaba_agent.mangaba_bootstrap  # noqa: WPS433
+    import mangaba_agent.mangaba_bootstrap as mangaba_bootstrap  # noqa: WPS433
     return mangaba_bootstrap
 
 
@@ -242,11 +242,11 @@ class TestEntryPointsImportBootstrap:
     # import mangaba_bootstrap before doing any file I/O or stdout writes.
     ENTRY_POINTS = [
         "mangaba_cli/main.py",   # mangaba CLI (console_script)
-        "run_agent.py",          # mangaba-agent (console_script)
+        "mangaba_agent/run_agent.py",          # mangaba-agent (console_script)
         "acp_adapter/entry.py",  # mangaba-acp (console_script)
         "gateway/run.py",        # gateway
-        "batch_runner.py",       # batch mode
-        "cli.py",                # legacy direct-launch CLI
+        "mangaba_agent/batch_runner.py",       # batch mode
+        "mangaba_agent/cli.py",                # legacy direct-launch CLI
     ]
 
     @pytest.mark.parametrize("path", ENTRY_POINTS)
@@ -306,9 +306,9 @@ class TestEntryPointsImportBootstrap:
         else:  # ImportFrom
             first_import_name = first_import_node.module or ""
 
-        assert first_import_name == "mangaba_bootstrap", (
+        assert first_import_name == "mangaba_agent.mangaba_bootstrap", (
             f"{path}: first top-level import is {first_import_name!r}, "
-            f"but it must be 'mangaba_bootstrap' so UTF-8 stdio is "
+            f"but it must be 'mangaba_agent.mangaba_bootstrap' so UTF-8 stdio is "
             f"configured before anything else initializes.  Move the "
-            f"'import mangaba_bootstrap' line to be the first import."
+            f"'import mangaba_agent.mangaba_bootstrap' line to be the first import."
         )

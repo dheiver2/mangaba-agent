@@ -209,14 +209,14 @@ class TestIsWsl:
         # _is_wsl is mangaba_constants.is_wsl; reset the function's own module
         # globals so this stays stable even if mangaba_constants was imported
         # through a different module object earlier in a large xdist run.
-        import mangaba_agent.mangaba_constants
+        import mangaba_agent.mangaba_constants as mangaba_constants
         mangaba_constants._wsl_detected = None
         _is_wsl.__globals__["_wsl_detected"] = None
 
     def teardown_method(self):
         # Reset again after the test so we don't leak a cached value
         # (True/False) into whichever test the xdist worker runs next.
-        import mangaba_agent.mangaba_constants
+        import mangaba_agent.mangaba_constants as mangaba_constants
         mangaba_constants._wsl_detected = None
         _is_wsl.__globals__["_wsl_detected"] = None
 

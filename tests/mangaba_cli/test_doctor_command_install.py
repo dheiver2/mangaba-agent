@@ -36,7 +36,7 @@ def _setup_doctor_env(monkeypatch, tmp_path, venv_name="venv"):
         check_tool_availability=lambda *a, **kw: ([], []),
         TOOLSET_REQUIREMENTS={},
     )
-    monkeypatch.setitem(sys.modules, "model_tools", fake_model_tools)
+    monkeypatch.setitem(sys.modules, "mangaba_agent.model_tools", fake_model_tools)
 
     # Stub auth checks
     try:
@@ -173,7 +173,7 @@ class TestDoctorCommandInstallation:
             check_tool_availability=lambda *a, **kw: ([], []),
             TOOLSET_REQUIREMENTS={},
         )
-        monkeypatch.setitem(sys.modules, "model_tools", fake_model_tools)
+        monkeypatch.setitem(sys.modules, "mangaba_agent.model_tools", fake_model_tools)
         try:
             from mangaba_cli import auth as _auth_mod
             monkeypatch.setattr(_auth_mod, "get_nous_auth_status", lambda: {})
@@ -258,7 +258,7 @@ class TestDoctorCommandInstallation:
             check_tool_availability=lambda *a, **kw: ([], []),
             TOOLSET_REQUIREMENTS={},
         )
-        monkeypatch.setitem(sys.modules, "model_tools", fake_model_tools)
+        monkeypatch.setitem(sys.modules, "mangaba_agent.model_tools", fake_model_tools)
         try:
             from mangaba_cli import auth as _auth_mod
             monkeypatch.setattr(_auth_mod, "get_nous_auth_status", lambda: {})

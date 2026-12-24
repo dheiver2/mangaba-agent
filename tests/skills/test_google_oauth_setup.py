@@ -268,7 +268,7 @@ class TestMangabaConstantsFallback:
 
     def _load_helper(self, monkeypatch):
         """Load _mangaba_home.py with mangaba_constants blocked."""
-        monkeypatch.setitem(sys.modules, "mangaba_constants", None)
+        monkeypatch.setitem(sys.modules, "mangaba_agent.mangaba_constants", None)
         spec = importlib.util.spec_from_file_location("_mangaba_home_test", self.HELPER_PATH)
         module = importlib.util.module_from_spec(spec)
         assert spec.loader is not None
@@ -319,6 +319,6 @@ class TestMangabaConstantsFallback:
         module = importlib.util.module_from_spec(spec)
         assert spec.loader is not None
         spec.loader.exec_module(module)
-        import mangaba_agent.mangaba_constants
+        import mangaba_agent.mangaba_constants as mangaba_constants
         assert module.get_mangaba_home is mangaba_constants.get_mangaba_home
         assert module.display_mangaba_home is mangaba_constants.display_mangaba_home

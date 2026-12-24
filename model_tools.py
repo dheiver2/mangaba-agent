@@ -1,1 +1,6 @@
-from mangaba_agent.model_tools import *
+"""Alias de ``mangaba_agent.model_tools``: os dois nomes são o mesmo módulo."""
+
+import importlib
+import sys
+
+sys.modules[__name__] = importlib.import_module("mangaba_agent.model_tools")
