@@ -2,7 +2,6 @@ import { PureComponent, type ReactNode } from 'react'
 
 import { updateLastInteractionTime } from '../../bootstrap/state.js'
 import { logForDebugging } from '../../utils/debug.js'
-import { stopCapturingEarlyInput } from '../../utils/earlyInput.js'
 import { isMouseClicksDisabled } from '../../utils/fullscreen.js'
 import { logError } from '../../utils/log.js'
 import type { DOMElement } from '../dom.js'
@@ -264,11 +263,6 @@ export default class App extends PureComponent<Props, State> {
     if (isEnabled) {
       // Ensure raw mode is enabled only once
       if (this.rawModeEnabledCount === 0) {
-        // Stop early input capture right before we add our own readable handler.
-        // Both use the same stdin 'readable' + read() pattern, so they can't
-        // coexist -- our handler would drain stdin before Ink's can see it.
-        // The buffered text is preserved for REPL.tsx via consumeEarlyInput().
-        stopCapturingEarlyInput()
         stdin.ref()
         stdin.setRawMode(true)
         stdin.addListener('readable', this.handleReadable)
