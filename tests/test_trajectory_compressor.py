@@ -25,8 +25,8 @@ def test_import_loads_env_from_mangaba_home(tmp_path, monkeypatch):
     monkeypatch.setenv("MANGABA_HOME", str(home))
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
 
-    sys.modules.pop("trajectory_compressor", None)
-    importlib.import_module("trajectory_compressor")
+    monkeypatch.delitem(sys.modules, "mangaba_agent.trajectory_compressor", raising=False)
+    importlib.import_module("mangaba_agent.trajectory_compressor")
 
     assert os.getenv("OPENROUTER_API_KEY") == "from-mangaba-home"
 

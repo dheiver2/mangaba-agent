@@ -248,7 +248,7 @@ class TestBatchRunnerCallableHandling:
         importing avoids spinning up the full BatchRunner."""
         from pathlib import Path
         src = (Path(__file__).resolve().parent.parent.parent
-               / "batch_runner.py").read_text()
+               / "mangaba_agent" / "batch_runner.py").read_text()
         assert "callable(self.api_key) and not isinstance(self.api_key, str)" in src, (
             "BatchRunner.api_key callable check changed — update test or "
             "verify the new predicate still routes Entra token providers "
@@ -277,7 +277,7 @@ class TestCliEnsureRuntimeCredentialsCallable:
     def test_callable_predicate_present_in_cli_runtime_validation(self):
         from pathlib import Path
         src = (Path(__file__).resolve().parent.parent.parent
-               / "cli.py").read_text()
+               / "mangaba_agent" / "cli.py").read_text()
         # The fix introduces ``_is_callable_provider`` which gates the
         # string-only check so callable token providers survive.
         assert "_is_callable_provider = callable(api_key)" in src, (
@@ -325,7 +325,7 @@ class TestInlinedDisplayMasks:
         run_agent banners."""
         from pathlib import Path
         src = (Path(__file__).resolve().parent.parent.parent
-               / "cli.py").read_text()
+               / "mangaba_agent" / "cli.py").read_text()
         assert "is_token_provider(self.api_key)" in src, (
             "cli.MangabaCLI.show_config must guard self.api_key via "
             "is_token_provider so callable Entra ID providers don't "
@@ -346,7 +346,7 @@ class TestInlinedDisplayMasks:
         ``len(callable)``."""
         from pathlib import Path
         src = (Path(__file__).resolve().parent.parent.parent
-               / "run_agent.py").read_text()
+               / "mangaba_agent" / "run_agent.py").read_text()
         # The function now starts with a callable check.
         assert (
             "if callable(key) and not isinstance(key, str):" in src

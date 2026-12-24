@@ -75,7 +75,7 @@ def test_session_search_lazily_opens_db_when_entrypoint_did_not_pass_one(monkeyp
 
     mangaba_state = ModuleType("mangaba_state")
     mangaba_state.SessionDB = FakeSessionDB
-    monkeypatch.setitem(sys.modules, "mangaba_state", mangaba_state)
+    monkeypatch.setitem(sys.modules, "mangaba_agent.mangaba_state", mangaba_state)
 
     session_search_mod = ModuleType("tools.session_search_tool")
 

@@ -23,7 +23,7 @@ from unittest.mock import patch
 
 import pytest
 
-import mangaba_agent.run_agent
+import mangaba_agent.run_agent as run_agent
 from mangaba_agent.run_agent import AIAgent
 
 

@@ -124,7 +124,7 @@ def _install_fake_session_db(plugin_api, fake_db):
     """
     fake_module = type(sys)("mangaba_state")
     fake_module.SessionDB = lambda: fake_db
-    plugin_api._test_monkeypatch.setitem(sys.modules, "mangaba_state", fake_module)
+    plugin_api._test_monkeypatch.setitem(sys.modules, "mangaba_agent.mangaba_state", fake_module)
 
 
 def test_scan_sessions_default_scans_all_history_not_first_200(plugin_api):

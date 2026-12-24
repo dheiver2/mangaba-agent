@@ -18,7 +18,7 @@ from unittest.mock import patch
 
 import pytest
 
-import mangaba_agent.mangaba_state
+import mangaba_agent.mangaba_state as mangaba_state
 from mangaba_agent.mangaba_state import (
     SessionDB,
     apply_wal_with_fallback,

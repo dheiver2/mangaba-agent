@@ -195,7 +195,7 @@ class TestGmiDoctor:
             check_tool_availability=lambda *a, **kw: ([], []),
             TOOLSET_REQUIREMENTS={},
         )
-        monkeypatch.setitem(sys.modules, "model_tools", fake_model_tools)
+        monkeypatch.setitem(sys.modules, "mangaba_agent.model_tools", fake_model_tools)
 
         try:
             from mangaba_cli import auth as _auth_mod

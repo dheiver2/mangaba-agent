@@ -1372,12 +1372,12 @@ class TestSummaryTargetRatio:
         assert c.summary_target_ratio == 0.80
 
     def test_default_threshold_is_50_percent(self):
-        """Default compression threshold should be 50%, with a 64K floor."""
-        with patch("agent.context_compressor.get_model_context_length", return_value=100_000):
+        """Default compression threshold should be 50%, with a 16K floor."""
+        with patch("agent.context_compressor.get_model_context_length", return_value=20_000):
             c = ContextCompressor(model="test", quiet_mode=True)
         assert c.threshold_percent == 0.50
-        # 50% of 100K = 50K, but the floor is 64K
-        assert c.threshold_tokens == 64_000
+        # 50% of 20K = 10K, but the floor is 16K
+        assert c.threshold_tokens == 16_000
 
     def test_threshold_floor_does_not_apply_above_128k(self):
         """On large-context models the 50% percentage is used directly."""

@@ -19,7 +19,7 @@ import pytest
 
 from agent.context_compressor import SUMMARY_PREFIX
 from mangaba_agent.run_agent import AIAgent
-import mangaba_agent.run_agent
+import mangaba_agent.run_agent as run_agent
 
 
 # ---------------------------------------------------------------------------

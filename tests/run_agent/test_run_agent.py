@@ -18,7 +18,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from agent.codex_responses_adapter import _chat_messages_to_responses_input, _normalize_codex_response, _preflight_codex_input_items
 
-import mangaba_agent.run_agent
+import mangaba_agent.run_agent as run_agent
 from mangaba_agent.run_agent import AIAgent
 from agent.error_classifier import FailoverReason
 from agent.prompt_builder import DEFAULT_AGENT_IDENTITY
@@ -2993,9 +2993,9 @@ class TestRunConversation:
 
         assert result["final_response"] == "(empty)"
         # Should have emitted retry statuses (3 retries) + final failure
-        retry_msgs = [m for m in status_messages if "retrying" in m.lower()]
+        retry_msgs = [m for m in status_messages if "tentando de novo" in m.lower()]
         assert len(retry_msgs) == 3, f"Expected 3 retry status messages, got {len(retry_msgs)}: {status_messages}"
-        failure_msgs = [m for m in status_messages if "no content" in m.lower() or "no fallback" in m.lower()]
+        failure_msgs = [m for m in status_messages if "não retornou conteúdo" in m.lower()]
         assert len(failure_msgs) >= 1, f"Expected at least 1 failure status, got: {status_messages}"
 
     def test_partial_stream_recovery_uses_streamed_content(self, agent):

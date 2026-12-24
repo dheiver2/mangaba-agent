@@ -1078,8 +1078,8 @@ async def test_restart_banner_uses_try_to_resume_wording():
 
     assert len(adapter.sent) == 1
     msg = adapter.sent[0]
-    assert "restarting" in msg
-    assert "try to resume" in msg
+    assert "reiniciando" in msg
+    assert "tento continuar" in msg
 
 
 @pytest.mark.asyncio
@@ -1095,8 +1095,8 @@ async def test_restart_notifies_home_channel_even_without_active_sessions():
     await runner._notify_active_sessions_of_shutdown()
 
     assert adapter.sent == [
-        "⚠️ Gateway restarting — Your current task will be interrupted. "
-        "Send any message after restart and I'll try to resume where you left off."
+        "⚠️ O gateway está reiniciando — Sua tarefa atual será interrompida. "
+        "Mande qualquer mensagem após o reinício que eu tento continuar de onde parou."
     ]
 
 
