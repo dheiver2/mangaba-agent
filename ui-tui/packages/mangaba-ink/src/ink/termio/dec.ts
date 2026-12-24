@@ -92,8 +92,6 @@ export function enableMouseTrackingFor(mode: MouseTrackingMode): string {
   }
 }
 
-/** Legacy alias for the maximal preset (1000 + 1002 + 1003 + 1006). */
-export const ENABLE_MOUSE_TRACKING = enableMouseTrackingFor('all')
 /** Reset every mouse mode unconditionally — safe to send when any subset is on. */
 export const DISABLE_MOUSE_TRACKING =
   decreset(DEC.MOUSE_SGR) + decreset(DEC.MOUSE_ANY) + decreset(DEC.MOUSE_BUTTON) + decreset(DEC.MOUSE_NORMAL)
